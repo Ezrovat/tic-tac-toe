@@ -72,10 +72,10 @@ function createGameBoard() {
 
     function gameOverInvDiag(point) {
         for(let i = 0; i < board.length; i++) {
-            if(board[board.length-i-1][i] !== point) return false;
-
-            return true;
+            if(board[i][board.length-i-1] !== point) return false;
         }
+
+        return true;
     }
 
     function validateParams(row, col, point) {
