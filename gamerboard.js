@@ -14,6 +14,7 @@ function createGameBoard() {
     let gameOver = false;
 
     const playAt = function(row, col, point) {
+
         validateParams(row, col,point);
 
         board[row][col] = point;

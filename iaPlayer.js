@@ -28,7 +28,7 @@ function IAPlayer(m) {
         this.col = col
     }
 
-    play = function(b) {
+    function play(b) {
         board = b;
 
         if(isFirst()) {
@@ -44,16 +44,6 @@ function IAPlayer(m) {
             } 
 
             return isOppositeCornerFree();
-
-
-
-            /*if(oppPlayCenter()) {
-                return getRandomCorner();
-            }
-
-            if(oppPlayCorner() || oppPlaySide()) {
-                return cellMap.get("CENTER");
-            }*/
 
         }
 
@@ -271,5 +261,7 @@ function IAPlayer(m) {
     }
 
     function cellIsEmpty(b,row, col) { return b[row][col] === "*"; }
+
+    return {play};
 
 }

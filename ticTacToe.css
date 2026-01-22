@@ -1,0 +1,74 @@
+*{
+    box-sizing: border-box;
+    margin:0;
+
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgb(50, 50, 50);
+}
+
+
+@font-face {
+    font-family: 'black_jackregular';
+    src: url('/fonts/blackjack-webfont.woff2') format('woff2'),
+         url('/fonts/blackjack-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3,100px);
+
+
+}
+
+
+
+.cell:nth-child(2n){
+
+}
+
+.cell:nth-child(2n+1){
+   
+}
+
+.cell[data-col="0"],
+.cell[data-col="1"] {
+    border-right: 5px solid rgb(29, 166, 190);
+}
+
+.cell[data-row="0"],
+.cell[data-row="1"] {
+    border-bottom: 5px solid rgb(29, 166, 190);
+}
+
+.cell:hover {
+    cursor: pointer;
+}
+
+.cell  {
+    font-family: 'black_jackregular';
+    font-size: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-weight: 400;
+    color:rgb(35, 160, 35);
+}
+
+.win {
+    font-weight: 900;
+    font-size:5.5rem;
+    color: rgb(218, 218, 34);
+}
