@@ -1,16 +1,20 @@
 function createGame() {
     
-    let player1, player2, board;
+    let player1, player2, board
+
     (function init() {
         player1 = createPlayer("X");
         player2 = createPlayer("O");
 
-        board = createGameBoard(); 
+        resetBoard();
     })();
 
     function reset() {
-        player1 = createPlayer("X");
-        player2 = createPlayer("O");
+        init();
+    }
+
+    function resetBoard() {
+        board = createGameBoard();
     }
 
     function setIaPlayer(mark) {
@@ -41,15 +45,20 @@ function createGame() {
     function play(r, c, mark) {
         const res = board.playAt(r, c, mark);
 
-        if (res) increaseWinningScore();
+        if (Object.keys(res).length > 0) increaseWinningScore(mark);
 
         return res;
     }
 
     return {
+        get players() { return [player1, player2]; },
+        get gameOver() { return board.gameOver; },
         play,
         setIaPlayer,
         reset,
+        resetBoard,
         playIA
-    }
+    };
+
+    
 }

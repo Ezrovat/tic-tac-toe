@@ -54,7 +54,10 @@ function generateDisplayController() {
 
     function reset() {
         const cells = Array.from(boardContainer.children);
-        cells.forEach(cell => cell.textContent="");
+        cells.forEach(cell => {
+            cell.textContent="";
+            cell.classList.remove("win");
+        });
     }
 
 

@@ -192,28 +192,21 @@ function IAPlayer(m) {
     }
 
     function getRandomCorner() {
-        const random = getRandomInt(4)
-
-        if(random === 0) return cellMap.get("TOP_LEFT");
-
-        if(random === 1) return cellMap.get("TOP_RIGHT");
-
-        if(random === 2) return cellMap.get("BOTTOM_LEFT");
-
-        if(random === 3) return cellMap.get("BOTTOM_RIGHT");
+        return getRandomAvailableCell([
+            "TOP_LEFT",
+            "TOP_RIGHT",
+            "BOTTOM_LEFT",
+            "BOTTOM_RIGHT",
+        ]);
     }
 
     function getRandomSide() {
-        const random = getRandomInt(4);
-
-        if(random === 0) return cellMap.get("LEFT_SIDE");
-
-        if(random === 1) return cellMap.get("TOP_SIDE");
-
-        if(random === 2) return cellMap.get("RIGHT_SIDE");
-
-        if(random === 3) return cellMap.get("BOTTOM_SIDE");
-
+        return getRandomAvailableCell([
+            "LEFT_SIDE",
+            "TOP_SIDE",
+            "RIGHT_SIDE",
+            "BOTTOM_SIDE",
+        ]);
     }
 
     function isCenterFree() {
@@ -238,14 +231,16 @@ function IAPlayer(m) {
         if (
             cellTakenByOpponent(cellMap.get("BOTTOM_LEFT")) && 
             cellIsEmpty(board, cellMap.get("TOP_RIGHT").row, cellMap.get("TOP_RIGHT").col)
-        ) return cellMap.get("TOP_LEFT");
+        ) return cellMap.get("TOP_RIGHT");
 
         if (
             cellTakenByOpponent(cellMap.get("BOTTOM_RIGHT")) && 
             cellIsEmpty(board, cellMap.get("TOP_LEFT").row, cellMap.get("TOP_LEFT").col)
         ) return cellMap.get("TOP_LEFT");
 
-        return null;
+
+
+        return getRandomCorner();
     }
 
     function cellTakenByOpponent(cell) {
@@ -261,6 +256,21 @@ function IAPlayer(m) {
     }
 
     function cellIsEmpty(b,row, col) { return b[row][col] === "*"; }
+
+    function getRandomAvailableCell(keys) {
+        const startIndex = getRandomInt(keys.length);
+
+        for(let offset = 0; offset < keys.length; offset++) {
+            const key = keys[(startIndex + offset) % keys.length];
+            const cell = cellMap.get(key);
+
+            if(cellIsEmpty(board, cell.row, cell.col)) {
+                return cell;
+            }
+        }
+
+        return null;
+    }
 
     return {play};
 

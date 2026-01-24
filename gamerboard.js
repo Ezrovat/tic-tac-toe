@@ -42,9 +42,13 @@ function createGameBoard() {
             return {dir:-1, point};
         }
 
-        gameOver = false;
+        if(boardNotFilled()) gameOver = false;
         return {};
 
+    }
+
+    function boardNotFilled() {
+        return board.some(row => row.some(cell => cell === "*"));
     }
 
     function gameOverRow(row, point) {
@@ -120,6 +124,7 @@ function createGameBoard() {
 
     return {
         playAt, 
-        get board() { return board.map(row => row.slice()) }
+        get board() { return board.map(row => row.slice()) },
+        get gameOver() {return gameOver}
     }
 }

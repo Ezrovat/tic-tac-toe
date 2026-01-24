@@ -1,51 +1,67 @@
 const displayController = generateDisplayController();
 const cells = Array.from(document.querySelector(".board").children);
 const game = createGame();
+const displayScoreController = createDisplayScoreController(game.players);
 let playerMark = "";
 let iaPlayerMark = "";
+let blockCellEvent = false;
 
 assignMarks();
 
-console.log(cells);
+iaStart();
+
 
 cells.forEach(cell => cell.addEventListener("click", () => {
+    if(blockCellEvent || game.gameOver) return;
+
+    blockCellEvent = true;
     let row = cell.dataset.row;
     let col = cell.dataset.col;
-    let playResult;
 
+    play(row, col, playerMark);
+
+
+    iaPlay();
+
+
+}));
+
+function play(row, col, mark) {
     try {
-        playResult = game.play(+row, +col, playerMark);
+        playResult = game.play(+row, +col, mark);
+        displayController.writeMark({row, col}, mark);
+        if (playResult && Object.keys(playResult).length > 0) { 
+            displayController.highligthTris(playResult);
+            displayScoreController.updateScore();
+        }
+
+       
     } catch(err) {
         console.error(err);
+        blockCellEvent=false;
         return;
     }
+    
+}
 
-    displayController.writeMark({row, col}, playerMark);
-
-    if (playResult && Object.keys(playResult).length > 0) { 
-        displayController.highligthTris(playResult);
-        return;
-    }
-
+function iaPlay() {
+    blockCellEvent = true;
     setTimeout(() => {
-        try {
+        const iaPlayCoordinates = game.playIA(iaPlayerMark);
+        play(iaPlayCoordinates.row, iaPlayCoordinates.col, iaPlayerMark);
+        if(blockCellEvent)blockCellEvent = false;
+    },1000);
+}
 
-            const iaPlayCoord = game.playIA(iaPlayerMark);
-            row = iaPlayCoord.row;
-            col = iaPlayCoord.col;
+document.querySelector("button").addEventListener("click", () => {
+    game.resetBoard();
+    displayController.reset();
+    iaStart();
+})
 
-            const iaPlayResult = game.play(row, col, iaPlayerMark);
-            displayController.writeMark({row, col}, iaPlayerMark);
-            if(iaPlayResult &&  Object.keys(iaPlayResult).length > 0) displayController.highligthTris(iaPlayResult);
-        } catch(err) {
-            console.error(err);
-            return;
-        }
-    },1000)
-
-    
-    
-}));
+function iaStart() {
+    if(Math.floor(Math.random()*2) === 0) iaPlay();
+}
 
 function assignMarks(){
     if(Math.floor(Math.random()*2) === 0) {
